@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head>
+<head><script>
+var son=0;
+document.addEventListener('touchend',function(e){
+  var simdi=Date.now();
+  if(simdi-son<350) e.preventDefault();
+  son=simdi;
+},{passive:false});
+document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>İstanbul E-5 Sürüş</title>
