@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="tr">
-<head><script>
-var son=0;
-document.addEventListener('touchend',function(e){
-  var simdi=Date.now();
-  if(simdi-son<350) e.preventDefault();
-  son=simdi;
-},{passive:false});
-document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:false});
-</script>
+<head>
 <meta charset="utf-8">
+<script>/* iPhone: cift dokunma ve iki parmakla yakinlastirmayi engelle */
+(function(){var son=0,x=0,y=0,o={passive:false,capture:true};
+document.addEventListener('touchstart',function(e){var t=e.changedTouches[0];x=t.clientX;y=t.clientY;},o);
+document.addEventListener('touchend',function(e){
+  var h=e.target;if(!h.closest||h.closest('input,select'))return;
+  var b=h.closest('button,#radar,#cek,#errbox2');
+  if(!b){e.preventDefault();return;}
+  var t=e.changedTouches[0];if(Math.abs(t.clientX-x)>10||Math.abs(t.clientY-y)>10)return;
+  var simdi=Date.now();if(simdi-son<350){e.preventDefault();b.click();}son=simdi;},o);
+['gesturestart','gesturechange','dblclick'].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();},o);});
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>İstanbul E-5 Sürüş</title>
 <meta name="claude:search" content="İstanbul E-5 (D-100) otoyolunda geçen 3D araba sürme oyunu. Ana menüden kırmızı süper spor ya da siyah sedan ve trafik modu seçilir; trafikte hızlanır, sarı İETT otobüsüyle durak kapışırsın; hızlanır, fren yapar ve drift atarsın; yanından taksiler, kamyonlar, metrobüsler, apartmanlar ve üst geçitler akar. Dokunmatik butonlar ve klavye ile oynanır.">
@@ -1855,7 +1859,7 @@ function loop(t){
 /* ===== Final güncelleme ===== */
 var fuel=100,stAt=900,owe=0,wipeOn=false,wipeT=0,dropT=0;
 renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
-const css=document.createElement('style');css.textContent='#wip{position:fixed;left:calc(10px + var(--sl));top:calc(10px + var(--st));z-index:4;min-height:40px;padding:8px 12px;border-radius:20px;border:1px solid #fff6;background:rgba(8,16,30,.4);color:#fff;font:800 13px system-ui}@media (orientation:landscape){#wip{top:calc(154px + var(--st))}}body.menu #wip,body.menu #tk{display:none}#glass{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fuel{font:800 11px system-ui}#fbar{height:6px;background:#fff3;border-radius:3px;overflow:hidden}#fbar i{display:block;height:100%}#tk{position:fixed;left:0;right:0;bottom:30%;text-align:center;font:italic 900 9vmin system-ui;color:#ffe100;text-shadow:0 -4px 8px #ffb000,0 -10px 18px #ff5a00,0 -18px 30px #e00,0 3px 0 #500;pointer-events:none;z-index:3;opacity:0}#tk.go{animation:pop 2s ease-out}#rtxt,#ricon{width:100%;box-sizing:border-box;padding:8px;border-radius:10px;border:0;font:700 14px system-ui;user-select:text;-webkit-user-select:text}';document.head.appendChild(css);
+const css=document.createElement('style');css.textContent='#wip{position:fixed;left:calc(10px + var(--sl));top:calc(10px + var(--st));z-index:4;min-height:40px;padding:8px 12px;border-radius:20px;border:1px solid #fff6;background:rgba(8,16,30,.4);color:#fff;font:800 13px system-ui}@media (orientation:landscape){#wip{top:calc(154px + var(--st))}}body.menu #wip,body.menu #tk{display:none}#glass{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#fuel{font:800 11px system-ui}#fbar{height:6px;background:#fff3;border-radius:3px;overflow:hidden}#fbar i{display:block;height:100%}#tk{position:fixed;left:0;right:0;bottom:30%;text-align:center;font:italic 900 9vmin system-ui;color:#ffe100;text-shadow:0 -4px 8px #ffb000,0 -10px 18px #ff5a00,0 -18px 30px #e00,0 3px 0 #500;pointer-events:none;z-index:3;opacity:0}#tk.go{animation:pop 2s ease-out}#rtxt,#ricon{width:100%;box-sizing:border-box;padding:8px;border-radius:10px;border:0;font:700 16px system-ui;user-select:text;-webkit-user-select:text}';document.head.appendChild(css);
 const el=(tag,id,par,before)=>{const e=document.createElement(tag);e.id=id;(par||document.body).insertBefore(e,before||null);return e;};
 const glassC=el('canvas','glass',document.body,$('clock')),gx=glassC.getContext('2d');
 const wip=el('button','wip');wip.textContent='SİLECEK: KAPALI';
@@ -2291,7 +2295,7 @@ kdug.onclick=()=>{
   klip.appendChild(f);klipAcik=true;kmsg.textContent='Ses gelmezse klibi durdurup tekrar oynat';cek.classList.remove('on');};
 css.textContent+=`#kbox{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}#kurl{flex:1;min-width:140px;padding:9px;border-radius:10px;border:0;font:600 16px system-ui;user-select:text;-webkit-user-select:text}
 #kdug{padding:9px;border-radius:10px;border:1px solid #fff6;background:#c4141f;color:#fff;font:800 12px system-ui}#kmsg{width:100%;color:#ffd35a;font:700 11px system-ui}
-#klip{position:fixed;left:0;top:0;width:320px;height:180px;transform-origin:0 0;z-index:1;visibility:hidden;background:#000}#klip iframe{width:100%;height:100%;border:0;display:block;pointer-events:none}#klip{overflow:hidden}
+#klip{position:fixed;left:0;top:0;width:320px;height:180px;transform-origin:0 0;z-index:1;visibility:hidden;background:#000}#klip iframe{width:100%;height:100%;border:0;display:block;pointer-events:inherit}#klip{overflow:hidden;touch-action:manipulation}
 #klip::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff38 0%,#ffffff14 28%,#fff0 45%,#fff0 80%,#ffffff1a 100%);box-shadow:inset 0 0 14px #000a}.pad{z-index:2}
 `;
 const kv3=new T.Vector3();
@@ -2312,7 +2316,7 @@ function teypStep(){
   let arkada=false;
   const p=[[-.126,.062],[.126,.062],[.126,-.062],[-.126,-.062]].map(([u,v])=>{kv3.set(u,v,0).applyMatrix4(radio.m.matrixWorld).project(camera);if(kv3.z>1)arkada=true;return[r.left+(kv3.x+1)/2*r.width,r.top+(1-kv3.y)/2*r.height];});
   const t=arkada?null:dortKose(p,320,160);if(!t)return klipGizle();
-  Object.assign(klip.style,{width:'320px',height:'160px',opacity:'1',pointerEvents:'none',transform:t});}
+  Object.assign(klip.style,{width:'320px',height:'160px',opacity:'1',pointerEvents:'auto',transform:t});}
 /* dış kamera: görünmez 1px, ses çalmaya devam eder (display:none yok) */
 function klipGizle(){Object.assign(klip.style,{width:'1px',height:'1px',opacity:'0',pointerEvents:'none',transform:'none'});}
 /* W×H kutuyu ekrandaki dört köşeye perspektifle oturtur */
